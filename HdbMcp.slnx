@@ -4,6 +4,7 @@
     <Project Path="src/HdbMcp.Server/HdbMcp.Server.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/HdbMcp.Evals/HdbMcp.Evals.csproj" />
     <Project Path="tests/HdbMcp.Tests/HdbMcp.Tests.csproj" />
   </Folder>
 </Solution>

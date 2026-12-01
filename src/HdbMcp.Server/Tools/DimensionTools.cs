@@ -33,6 +33,9 @@ public sealed class DimensionTools(HdbRepository repo)
             ORDER BY COUNT(*) DESC
             """;
 
+            //TODO: Consider adding a filter to only include values that have at least 10 transactions, to avoid returning values that are too rare.
+             
+
         var rows = await repo.QueryAsync(sql, new Dictionary<string, object?>(),
                                          maxRows: 200, ct: ct);
         return new { dimension, values = rows };

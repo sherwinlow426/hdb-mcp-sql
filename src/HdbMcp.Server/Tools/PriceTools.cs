@@ -49,17 +49,18 @@ public sealed class PriceTools(HdbRepository repo)
         if (flatType is not null) { where.Add("flat_type = @flatType"); p["@flatType"] = flatType; }
 
         var sql = $"""
-            SELECT COUNT(*) AS transactions,
-                   AVG(resale_price) AS mean_price,
-                   MIN(resale_price) AS min_price,
-                   MAX(resale_price) AS max_price,
-                   AVG(resale_price / NULLIF(floor_area_sqm, 0)) AS mean_price_per_sqm,
-                   PERCENTILE_CONT(0.25) WITHIN GROUP (ORDER BY resale_price)
-                       OVER () AS p25_price,
-                   PERCENTILE_CONT(0.50) WITHIN GROUP (ORDER BY resale_price)
-                       OVER () AS median_price,
-                   PERCENTILE_CONT(0.75) WITHIN GROUP (ORDER BY resale_price)
-                       OVER () AS p75_price
+            SELECT TOP 1
+                COUNT(*) OVER ()                                      AS transactions,
+                AVG(resale_price) OVER ()                             AS mean_price,
+                MIN(resale_price) OVER ()                             AS min_price,
+                MAX(resale_price) OVER ()                             AS max_price,
+                AVG(resale_price / NULLIF(floor_area_sqm, 0)) OVER () AS mean_price_per_sqm,
+                PERCENTILE_CONT(0.25) WITHIN GROUP (ORDER BY resale_price)
+                    OVER ()                                           AS p25_price,
+                PERCENTILE_CONT(0.50) WITHIN GROUP (ORDER BY resale_price)
+                    OVER ()                                           AS median_price,
+                PERCENTILE_CONT(0.75) WITHIN GROUP (ORDER BY resale_price)
+                    OVER ()                                           AS p75_price
             FROM dbo.resale_transactions
             WHERE {string.Join(" AND ", where)}
             """;

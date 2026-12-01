@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "inspector",
+      "type": "shell",
+      "command": "npx @modelcontextprotocol/inspector -e HDB_CS='Server=localhost,1433;Database=hdb;User Id=sa;Password=REPLACE_ME;TrustServerCertificate=True' -e HDB_ENABLE_RAW_SQL=false dotnet run --project src/HdbMcp.Server",
+      "problemMatcher": []
+    }
+  ]
+}
