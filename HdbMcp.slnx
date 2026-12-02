@@ -1,4 +1,11 @@
 <Solution>
+  <Folder Name="/db/">
+    <File Path="seed_blurbs.sql" />
+  </Folder>
+  <Folder Name="/docs/">
+    <File Path="hero-example.md" />
+  </Folder>
+  <Folder Name="/Solution Items/" />
   <Folder Name="/src/">
     <Project Path="src/HdbMcp.Loader/HdbMcp.Loader.csproj" />
     <Project Path="src/HdbMcp.Server/HdbMcp.Server.csproj" />
