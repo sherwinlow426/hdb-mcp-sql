@@ -9,22 +9,32 @@ public static class EvalConfig
 {
     private static readonly IConfiguration Config =
         new ConfigurationBuilder()
-            .AddUserSecrets<BandOneTwoTests>()
+            .SetBasePath(AppContext.BaseDirectory)
+            .AddJsonFile("appsettings.json", optional: false)
+            .AddUserSecrets<BandOneTwoTests>(optional: true)
             .AddEnvironmentVariables()
             .Build();
 
+    public static string Endpoint =>
+        Config["Eval:Endpoint"]
+        ?? throw new InvalidOperationException("Eval:Endpoint is not set");
+
     public static string ModelName =>
-        Config["EVAL_MODEL_NAME"] ?? "gpt-4o-mini";
+        Config["Eval:ModelName"]
+        ?? throw new InvalidOperationException("Eval:ModelName is not set");
 
     public static string GraderModelName =>
-        Config["EVAL_GRADER_MODEL_NAME"] ?? ModelName;
+        Config["Eval:GraderModelName"] ?? ModelName;
 
     public static IChatClient CreateChatClient(string modelName)
     {
-        var apiKey = Config["EVAL_API_KEY"]
-            ?? throw new InvalidOperationException("EVAL_API_KEY is not set");
+        var apiKey = Config["Eval:ApiKey"]
+            ?? throw new InvalidOperationException(
+                "Eval:ApiKey is not set. Run: dotnet user-secrets set \"Eval:ApiKey\" \"<key>\"");
 
-        return new OpenAIClient(new ApiKeyCredential(apiKey))
+        var options = new OpenAIClientOptions { Endpoint = new Uri(Endpoint) };
+
+        return new OpenAIClient(new ApiKeyCredential(apiKey), options)
             .GetChatClient(modelName)
             .AsIChatClient();
     }

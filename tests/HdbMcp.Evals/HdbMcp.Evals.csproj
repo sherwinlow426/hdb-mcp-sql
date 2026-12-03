@@ -28,7 +28,7 @@
     <ProjectReference Include="..\..\src\HdbMcp.Server\HdbMcp.Server.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <None Update="questions.json;expected.json">
+    <None Update="appsettings.json;questions.json;expected.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="gt\*.sql">

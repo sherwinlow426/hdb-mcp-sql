@@ -6,6 +6,8 @@
 # dotenv files
 .env
 
+tests/HdbMcp.Evals/appsettings.json
+
 # User-specific files
 *.rsuser
 *.suo
